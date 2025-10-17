@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found Items</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Lost and Found Items</h1>
+        <a href="{% url 'item_post' %}">Post a Lost Item</a>
+    </header>
+    <main>
+        <h2>Items List</h2>
+        <ul>
+            {% for item in items %}
+                <li>
+                    <a href="{% url 'item_detail' item.id %}">{{ item.title }}</a>
+                    <p>{{ item.description }}</p>
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" width="100">
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li>No items found.</li>
+            {% endfor %}
+        </ul>
+    </main>
+    <footer>
+        <p>&copy; {{ current_year }} KLH Lost and Found</p>
+    </footer>
+</body>
+</html>
